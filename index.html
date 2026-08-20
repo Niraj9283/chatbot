@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A focused workspace for Gemini tool-calling experiments.">
+  <title>Toolroom | Gemini Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="./" aria-label="Toolroom home">
+        <span class="brand-mark">T</span>
+        <span>toolroom</span>
+      </a>
+
+      <div class="workspace-picker">
+        <span class="status-dot"></span>
+        <span>Local workspace</span>
+        <span class="chevron">&#9662;</span>
+      </div>
+
+      <nav class="nav-list">
+        <a class="nav-item active" href="#workspace"><span class="nav-icon">&#9638;</span>Workspace</a>
+        <a class="nav-item" href="#activity"><span class="nav-icon">&#9783;</span>Activity</a>
+        <a class="nav-item" href="#tools"><span class="nav-icon">&#9881;</span>Tools</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="agent-card">
+          <div class="agent-avatar">G</div>
+          <div>
+            <strong>Gemini agent</strong>
+            <span>gemini flash</span>
+          </div>
+          <span class="live-dot"></span>
+        </div>
+        <a class="nav-item" href="#settings"><span class="nav-icon">&#9881;</span>Settings</a>
+      </div>
+    </aside>
+
+    <main class="main-content" id="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AGENT WORKSPACE / 01</p>
+          <h1>Make something useful.</h1>
+        </div>
+        <button class="icon-button" id="clearButton" type="button" title="Clear workspace" aria-label="Clear workspace">&#10005;</button>
+      </header>
+
+      <section class="intro-row" aria-labelledby="workspace-title">
+        <div>
+          <h2 id="workspace-title">Tool-calling playground</h2>
+          <p>Give your agent a task. It will choose the right tool and return a clean result.</p>
+        </div>
+        <div class="connection-pill"><span class="status-dot"></span>Ready to run</div>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="panel composer-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="section-number">01</span>
+              <h3>Send a task</h3>
+            </div>
+            <span class="kbd">ENTER</span>
+          </div>
+          <form id="taskForm">
+            <label class="sr-only" for="taskInput">Task for the Gemini agent</label>
+            <textarea id="taskInput" rows="5" placeholder="Try: Add 42 and 18\nor: Find the price of MacBook Air" required></textarea>
+            <div class="composer-footer">
+              <span class="helper-text">Natural language works best</span>
+              <button class="primary-button" type="submit">Run agent <span>&#8594;</span></button>
+            </div>
+          </form>
+          <div class="quick-actions" aria-label="Example tasks">
+            <button type="button" class="suggestion" data-prompt="Add 42 and 18">Add two numbers <span>&#8594;</span></button>
+            <button type="button" class="suggestion" data-prompt="Find the price of iPhone 15">Look up a product <span>&#8594;</span></button>
+          </div>
+        </div>
+
+        <div class="panel result-panel" aria-live="polite">
+          <div class="panel-heading">
+            <div>
+              <span class="section-number">02</span>
+              <h3>Agent response</h3>
+            </div>
+            <span id="resultStatus" class="result-status">Waiting</span>
+          </div>
+          <div id="resultContent" class="result-content empty-state">
+            <div class="empty-icon">&#10024;</div>
+            <p>Your next result will appear here.</p>
+            <span>The selected tool and its output stay visible for easy inspection.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="lower-grid" id="tools">
+        <div class="panel tool-panel">
+          <div class="panel-heading compact-heading">
+            <div><span class="section-number">03</span><h3>Available tools</h3></div>
+            <span class="tool-count">2 active</span>
+          </div>
+          <div class="tool-list">
+            <div class="tool-row"><span class="tool-symbol">+</span><div><strong>add_numbers</strong><span>Add two numeric values</span></div><span class="tool-state">Active</span></div>
+            <div class="tool-row"><span class="tool-symbol">$</span><div><strong>product_info</strong><span>Search the product catalog</span></div><span class="tool-state">Active</span></div>
+          </div>
+        </div>
+
+        <div class="panel activity-panel" id="activity">
+          <div class="panel-heading compact-heading">
+            <div><span class="section-number">04</span><h3>Recent activity</h3></div>
+          </div>
+          <div id="activityList" class="activity-list"><p class="activity-empty">No tasks run in this session.</p></div>
+        </div>
+      </section>
+
+      <footer class="footer"><span>TOOLROOM / LOCAL BUILD</span><span>API credentials stay server-side</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
